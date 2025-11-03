@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>UTEC Virtual | Dashboard de Notas</title>
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="UTEC Virtual | Dashboard de Notas" />
+    <meta name="author" content="UTEC" />
+    <meta name="description" content="Sistema de monitoreo de notas estudiantiles UTEC Virtual" />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
+      integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="../index.html" class="nav-link">Inicio</a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="../estudiantes/lista.html" class="nav-link">Estudiantes</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="../assets/img/user2-160x160.jpg"
+                  class="user-image rounded-circle shadow"
+                  alt="User Image"
+                />
+                <span class="d-none d-md-inline">Escuela UTEC</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <li class="user-header text-bg-primary">
+                  <img
+                    src="../assets/img/user2-160x160.jpg"
+                    class="rounded-circle shadow"
+                    alt="User Image"
+                  />
+                  <p>
+                    Sistema UTEC Virtual
+                    <small>Monitoreo de Notas</small>
+                  </p>
+                </li>
+                <li class="user-footer">
+                  <a href="#" class="btn btn-default btn-flat">Perfil</a>
+                  <a href="#" class="btn btn-default btn-flat float-end">Salir</a>
+                </li>
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-link">
+            <img
+              src="../assets/img/AdminLTELogo.png"
+              alt="UTEC Logo"
+              class="brand-image opacity-75 shadow"
+            />
+            <span class="brand-text fw-light">UTEC VIRTUAL</span>
+          </a>
+        </div>
+        <!--end::Sidebar Brand-->
+        
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation">
+              <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                  <i class="nav-icon bi bi-speedometer"></i>
+                  <p>Dashboard Principal</p>
+                </a>
+              </li>
+              
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-person"></i>
+                  <p>
+                    Estudiantes
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../estudiantes/lista.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Lista de Estudiantes</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <p>
+                    Notas
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="./dashboard.html" class="nav-link active">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Dashboard</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="./ingreso.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ingresar Notas</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-bookmark"></i>
+                  <p>
+                    Períodos
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../periodos/primero.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Primer Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/segundo.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Segundo Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/tercero.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tercer Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/cuarto.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Cuarto Período</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar-->
+      
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard de Notas</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                  <li class="breadcrumb-item active">Dashboard de Notas</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content Header-->
+        
+        <!--begin::App Content-->
+        <div class="app-content">
+          <div class="container-fluid">
+            <!--begin::Row estadísticas-->
+            <div class="row mb-4">
+              <div class="col-lg-3 col-6">
+                <div class="small-box text-bg-primary">
+                  <div class="inner">
+                    <h3>4.2/5.0</h3>
+                    <p>Promedio General</p>
+                  </div>
+                  <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <a href="#" class="small-box-footer link-light">
+                    Ver detalle <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-6">
+                <div class="small-box text-bg-success">
+                  <div class="inner">
+                    <h3>85%</h3>
+                    <p>Estudiantes Aprobados</p>
+                  </div>
+                  <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <a href="#" class="small-box-footer link-light">
+                    Ver detalle <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-6">
+                <div class="small-box text-bg-warning">
+                  <div class="inner">
+                    <h3>23</h3>
+                    <p>En Riesgo Académico</p>
+                  </div>
+                  <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <a href="#" class="small-box-footer link-dark">
+                    Ver detalle <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-6">
+                <div class="small-box text-bg-danger">
+                  <div class="inner">
+                    <h3>12</h3>
+                    <p>Reprobados</p>
+                  </div>
+                  <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <a href="#" class="small-box-footer link-light">
+                    Ver detalle <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!--end::Row estadísticas-->
+            
+            <!--begin::Row gráficos-->
+            <div class="row">
+              <!-- Gráfico de rendimiento por período -->
+              <div class="col-lg-8">
+                <div class="card mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h3 class="card-title">Rendimiento Académico por Período</h3>
+                  </div>
+                  <div class="card-body">
+                    <canvas id="rendimientoPeriodo" style="height: 300px;"></canvas>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Distribución de calificaciones -->
+              <div class="col-lg-4">
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h3 class="card-title">Distribución de Calificaciones</h3>
+                  </div>
+                  <div class="card-body">
+                    <canvas id="distribucionNotas" style="height: 300px;"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--end::Row gráficos-->
+            
+            <!--begin::Row tablas-->
+            <div class="row">
+              <!-- Top estudiantes -->
+              <div class="col-lg-6">
+                <div class="card mb-4">
+                  <div class="card-header bg-warning text-dark">
+                    <h3 class="card-title">Mejores Estudiantes</h3>
+                  </div>
+                  <div class="card-body">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Posición</th>
+                          <th>Estudiante</th>
+                          <th>Promedio</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><span class="badge bg-warning">1°</span></td>
+                          <td>María García</td>
+                          <td><span class="badge bg-success">4.8</span></td>
+                        </tr>
+                        <tr>
+                          <td><span class="badge bg-secondary">2°</span></td>
+                          <td>Carlos Rodríguez</td>
+                          <td><span class="badge bg-success">4.7</span></td>
+                        </tr>
+                        <tr>
+                          <td><span class="badge bg-warning">3°</span></td>
+                          <td>Ana López</td>
+                          <td><span class="badge bg-success">4.6</span></td>
+                        </tr>
+                        <tr>
+                          <td>4°</td>
+                          <td>Pedro Martínez</td>
+                          <td><span class="badge bg-success">4.5</span></td>
+                        </tr>
+                        <tr>
+                          <td>5°</td>
+                          <td>Laura Fernández</td>
+                          <td><span class="badge bg-success">4.4</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Materias críticas -->
+              <div class="col-lg-6">
+                <div class="card mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h3 class="card-title">Materias con Mayor Dificultad</h3>
+                  </div>
+                  <div class="card-body">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>Materia</th>
+                          <th>Promedio</th>
+                          <th>% Reprobación</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Cálculo Diferencial</td>
+                          <td><span class="badge bg-danger">3.1</span></td>
+                          <td>35%</td>
+                        </tr>
+                        <tr>
+                          <td>Física I</td>
+                          <td><span class="badge bg-warning">3.4</span></td>
+                          <td>28%</td>
+                        </tr>
+                        <tr>
+                          <td>Química Orgánica</td>
+                          <td><span class="badge bg-warning">3.6</span></td>
+                          <td>22%</td>
+                        </tr>
+                        <tr>
+                          <td>Programación I</td>
+                          <td><span class="badge bg-info">3.8</span></td>
+                          <td>18%</td>
+                        </tr>
+                        <tr>
+                          <td>Estadística</td>
+                          <td><span class="badge bg-info">3.9</span></td>
+                          <td>15%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--end::Row tablas-->
+          </div>
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <div class="float-end d-none d-sm-inline">Sistema de Notas v1.0</div>
+        <strong>
+          Copyright &copy; 2025&nbsp;
+          <a href="#" class="text-decoration-none">UTEC Virtual</a>.
+        </strong>
+        Todos los derechos reservados.
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    
+    <!--begin::Scripts-->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"></script>
+    <script src="../js/adminlte.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!--begin::Custom Charts-->
+    <script>
+      // Gráfico de rendimiento por período
+      const ctxPeriodo = document.getElementById('rendimientoPeriodo').getContext('2d');
+      new Chart(ctxPeriodo, {
+        type: 'line',
+        data: {
+          labels: ['1° Período', '2° Período', '3° Período', '4° Período'],
+          datasets: [{
+            label: 'Promedio General',
+            data: [3.8, 4.0, 4.1, 4.2],
+            borderColor: '#0d6efd',
+            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            tension: 0.4,
+            fill: true
+          }, {
+            label: 'Meta Institucional',
+            data: [4.0, 4.0, 4.0, 4.0],
+            borderColor: '#198754',
+            borderDash: [5, 5],
+            fill: false
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Evolución del Rendimiento Académico'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 5
+            }
+          }
+        }
+      });
+      
+      // Gráfico de distribución de calificaciones
+      const ctxDistribucion = document.getElementById('distribucionNotas').getContext('2d');
+      new Chart(ctxDistribucion, {
+        type: 'doughnut',
+        data: {
+          labels: ['Excelente (4.5-5.0)', 'Bueno (4.0-4.4)', 'Regular (3.5-3.9)', 'Bajo (3.0-3.4)', 'Reprobado (<3.0)'],
+          datasets: [{
+            data: [25, 35, 20, 15, 5],
+            backgroundColor: [
+              '#198754',
+              '#0d6efd', 
+              '#ffc107',
+              '#fd7e14',
+              '#dc3545'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    </script>
+    <!--end::Custom Charts-->
+  </body>
+</html>

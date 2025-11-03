@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>UTEC Virtual | Ingresar Notas</title>
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="UTEC Virtual | Ingresar Notas" />
+    <meta name="author" content="UTEC" />
+    <meta name="description" content="Sistema de ingreso y gestión de notas estudiantiles" />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
+      integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="../index.html" class="nav-link">Inicio</a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="../estudiantes/lista.html" class="nav-link">Estudiantes</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="../assets/img/user2-160x160.jpg"
+                  class="user-image rounded-circle shadow"
+                  alt="User Image"
+                />
+                <span class="d-none d-md-inline">Escuela UTEC</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <li class="user-header text-bg-primary">
+                  <img
+                    src="../assets/img/user2-160x160.jpg"
+                    class="rounded-circle shadow"
+                    alt="User Image"
+                  />
+                  <p>
+                    Sistema UTEC Virtual
+                    <small>Gestión de Notas</small>
+                  </p>
+                </li>
+                <li class="user-footer">
+                  <a href="#" class="btn btn-default btn-flat">Perfil</a>
+                  <a href="#" class="btn btn-default btn-flat float-end">Salir</a>
+                </li>
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-link">
+            <img
+              src="../assets/img/AdminLTELogo.png"
+              alt="UTEC Logo"
+              class="brand-image opacity-75 shadow"
+            />
+            <span class="brand-text fw-light">UTEC VIRTUAL</span>
+          </a>
+        </div>
+        <!--end::Sidebar Brand-->
+        
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation">
+              <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                  <i class="nav-icon bi bi-speedometer"></i>
+                  <p>Dashboard Principal</p>
+                </a>
+              </li>
+              
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-person"></i>
+                  <p>
+                    Estudiantes
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../estudiantes/lista.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Lista de Estudiantes</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <p>
+                    Notas
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="./dashboard.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Dashboard</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="./ingreso.html" class="nav-link active">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ingresar Notas</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-bookmark"></i>
+                  <p>
+                    Períodos
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../periodos/primero.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Primer Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/segundo.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Segundo Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/tercero.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tercer Período</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../periodos/cuarto.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Cuarto Período</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar-->
+      
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Gestión de Notas</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                  <li class="breadcrumb-item"><a href="./dashboard.html">Notas</a></li>
+                  <li class="breadcrumb-item active">Ingresar Notas</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content Header-->
+        
+        <!--begin::App Content-->
+        <div class="app-content">
+          <div class="container-fluid">
+            
+            <!--begin::Filtros y búsqueda-->
+            <div class="row mb-4">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h3 class="card-title">Filtros de Búsqueda</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <label for="filtroMateria" class="form-label">Materia</label>
+                        <select class="form-select" id="filtroMateria">
+                          <option value="">Todas las materias</option>
+                          <option value="matematicas">Matemáticas</option>
+                          <option value="fisica">Física</option>
+                          <option value="quimica">Química</option>
+                          <option value="programacion">Programación</option>
+                          <option value="estadistica">Estadística</option>
+                        </select>
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filtroPeriodo" class="form-label">Período</label>
+                        <select class="form-select" id="filtroPeriodo">
+                          <option value="">Todos los períodos</option>
+                          <option value="1">Primer Período</option>
+                          <option value="2">Segundo Período</option>
+                          <option value="3">Tercer Período</option>
+                          <option value="4">Cuarto Período</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="buscarEstudiante" class="form-label">Buscar Estudiante</label>
+                        <input type="text" class="form-control" id="buscarEstudiante" placeholder="Nombre o código del estudiante">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="button" class="btn btn-primary w-100" onclick="filtrarRegistros()">
+                          <i class="bi bi-search"></i> Buscar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--end::Filtros y búsqueda-->
+            
+            <!--begin::Botón agregar nueva nota-->
+            <div class="row mb-3">
+              <div class="col-12">
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalNuevaNota">
+                  <i class="bi bi-plus-circle"></i> Agregar Nueva Nota
+                </button>
+              </div>
+            </div>
+            <!--end::Botón agregar nueva nota-->
+            
+            <!--begin::Tabla de notas-->
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header bg-info text-white">
+                    <h3 class="card-title">Registro de Notas</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-striped table-hover" id="tablaNotas">
+                        <thead class="table-dark">
+                          <tr>
+                            <th>Código</th>
+                            <th>Estudiante</th>
+                            <th>Materia</th>
+                            <th>Período</th>
+                            <th>Nota</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>EST001</td>
+                            <td>María García López</td>
+                            <td>Matemáticas</td>
+                            <td>1°</td>
+                            <td><span class="badge bg-success fs-6">4.8</span></td>
+                            <td><span class="badge bg-success">Aprobado</span></td>
+                            <td>2025-10-15</td>
+                            <td>
+                              <button class="btn btn-sm btn-warning" onclick="editarNota(1)">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger" onclick="eliminarNota(1)">
+                                <i class="bi bi-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>EST002</td>
+                            <td>Carlos Rodríguez</td>
+                            <td>Física</td>
+                            <td>1°</td>
+                            <td><span class="badge bg-success fs-6">4.5</span></td>
+                            <td><span class="badge bg-success">Aprobado</span></td>
+                            <td>2025-10-14</td>
+                            <td>
+                              <button class="btn btn-sm btn-warning" onclick="editarNota(2)">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger" onclick="eliminarNota(2)">
+                                <i class="bi bi-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>EST003</td>
+                            <td>Ana López Martínez</td>
+                            <td>Química</td>
+                            <td>2°</td>
+                            <td><span class="badge bg-warning fs-6">3.2</span></td>
+                            <td><span class="badge bg-warning">En Riesgo</span></td>
+                            <td>2025-10-13</td>
+                            <td>
+                              <button class="btn btn-sm btn-warning" onclick="editarNota(3)">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger" onclick="eliminarNota(3)">
+                                <i class="bi bi-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>EST004</td>
+                            <td>Pedro Martínez</td>
+                            <td>Programación</td>
+                            <td>3°</td>
+                            <td><span class="badge bg-danger fs-6">2.8</span></td>
+                            <td><span class="badge bg-danger">Reprobado</span></td>
+                            <td>2025-10-12</td>
+                            <td>
+                              <button class="btn btn-sm btn-warning" onclick="editarNota(4)">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger" onclick="eliminarNota(4)">
+                                <i class="bi bi-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>EST005</td>
+                            <td>Laura Fernández</td>
+                            <td>Estadística</td>
+                            <td>2°</td>
+                            <td><span class="badge bg-success fs-6">4.3</span></td>
+                            <td><span class="badge bg-success">Aprobado</span></td>
+                            <td>2025-10-11</td>
+                            <td>
+                              <button class="btn btn-sm btn-warning" onclick="editarNota(5)">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-danger" onclick="eliminarNota(5)">
+                                <i class="bi bi-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    
+                    <!--begin::Paginación-->
+                    <nav aria-label="Paginación">
+                      <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                          <a class="page-link" href="#" aria-label="Anterior">
+                            <span aria-hidden="true">&laquo;</span>
+                          </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                          <a class="page-link" href="#" aria-label="Siguiente">
+                            <span aria-hidden="true">&raquo;</span>
+                          </a>
+                        </li>
+                      </ul>
+                    </nav>
+                    <!--end::Paginación-->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--end::Tabla de notas-->
+          </div>
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <div class="float-end d-none d-sm-inline">Sistema de Notas v1.0</div>
+        <strong>
+          Copyright &copy; 2025&nbsp;
+          <a href="#" class="text-decoration-none">UTEC Virtual</a>.
+        </strong>
+        Todos los derechos reservados.
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    
+    <!-- Modal para Nueva Nota -->
+    <div class="modal fade" id="modalNuevaNota" tabindex="-1" aria-labelledby="modalNuevaNotaLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="modalNuevaNotaLabel">Agregar Nueva Nota</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="formNuevaNota">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="estudianteSelect" class="form-label">Estudiante *</label>
+                    <select class="form-select" id="estudianteSelect" required>
+                      <option value="">Seleccione un estudiante</option>
+                      <option value="EST001">EST001 - María García López</option>
+                      <option value="EST002">EST002 - Carlos Rodríguez</option>
+                      <option value="EST003">EST003 - Ana López Martínez</option>
+                      <option value="EST004">EST004 - Pedro Martínez</option>
+                      <option value="EST005">EST005 - Laura Fernández</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="materiaSelect" class="form-label">Materia *</label>
+                    <select class="form-select" id="materiaSelect" required>
+                      <option value="">Seleccione una materia</option>
+                      <option value="matematicas">Matemáticas</option>
+                      <option value="fisica">Física</option>
+                      <option value="quimica">Química</option>
+                      <option value="programacion">Programación</option>
+                      <option value="estadistica">Estadística</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="periodoSelect" class="form-label">Período *</label>
+                    <select class="form-select" id="periodoSelect" required>
+                      <option value="">Seleccione un período</option>
+                      <option value="1">Primer Período</option>
+                      <option value="2">Segundo Período</option>
+                      <option value="3">Tercer Período</option>
+                      <option value="4">Cuarto Período</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="notaInput" class="form-label">Nota (0.0 - 5.0) *</label>
+                    <input type="number" class="form-control" id="notaInput" min="0" max="5" step="0.1" required>
+                    <div class="form-text">Ingrese una nota entre 0.0 y 5.0</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-12">
+                  <div class="mb-3">
+                    <label for="observaciones" class="form-label">Observaciones</label>
+                    <textarea class="form-control" id="observaciones" rows="3" placeholder="Observaciones adicionales (opcional)"></textarea>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-success" onclick="guardarNota()">
+              <i class="bi bi-save"></i> Guardar Nota
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!--begin::Scripts-->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"></script>
+    <script src="../js/adminlte.js"></script>
+    
+    <!--begin::Custom JavaScript-->
+    <script>
+      function filtrarRegistros() {
+        const materia = document.getElementById('filtroMateria').value;
+        const periodo = document.getElementById('filtroPeriodo').value;
+        const estudiante = document.getElementById('buscarEstudiante').value.toLowerCase();
+        
+        console.log('Filtros aplicados:', { materia, periodo, estudiante });
+        // Aquí iría la lógica de filtrado real
+        alert('Función de filtrado activada. En una implementación real aquí se filtrarían los datos.');
+      }
+      
+      function editarNota(id) {
+        console.log('Editando nota ID:', id);
+        // Aquí iría la lógica para abrir el modal de edición
+        alert(`Editando nota ID: ${id}. En una implementación real se abriría un modal de edición.`);
+      }
+      
+      function eliminarNota(id) {
+        if (confirm('¿Está seguro de que desea eliminar esta nota?')) {
+          console.log('Eliminando nota ID:', id);
+          // Aquí iría la lógica de eliminación
+          alert(`Nota ID: ${id} eliminada. En una implementación real se eliminaría de la base de datos.`);
+        }
+      }
+      
+      function guardarNota() {
+        const estudiante = document.getElementById('estudianteSelect').value;
+        const materia = document.getElementById('materiaSelect').value;
+        const periodo = document.getElementById('periodoSelect').value;
+        const nota = document.getElementById('notaInput').value;
+        const observaciones = document.getElementById('observaciones').value;
+        
+        if (!estudiante || !materia || !periodo || !nota) {
+          alert('Por favor complete todos los campos obligatorios.');
+          return;
+        }
+        
+        if (nota < 0 || nota > 5) {
+          alert('La nota debe estar entre 0.0 y 5.0');
+          return;
+        }
+        
+        console.log('Guardando nota:', { estudiante, materia, periodo, nota, observaciones });
+        
+        // Simular guardado exitoso
+        alert('Nota guardada exitosamente!');
+        
+        // Cerrar modal y limpiar formulario
+        const modal = bootstrap.Modal.getInstance(document.getElementById('modalNuevaNota'));
+        modal.hide();
+        document.getElementById('formNuevaNota').reset();
+        
+        // En una implementación real, aquí se actualizaría la tabla
+      }
+      
+      // Actualizar estado de la nota según el valor ingresado
+      document.getElementById('notaInput').addEventListener('input', function() {
+        const nota = parseFloat(this.value);
+        let estado = '';
+        
+        if (nota >= 3.0) {
+          estado = 'Aprobado';
+        } else if (nota >= 2.5) {
+          estado = 'En Riesgo';
+        } else {
+          estado = 'Reprobado';
+        }
+        
+        // Aquí se podría mostrar el estado en tiempo real
+        console.log('Estado calculado:', estado);
+      });
+    </script>
+    <!--end::Custom JavaScript-->
+  </body>
+</html>

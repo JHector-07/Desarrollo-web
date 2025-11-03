@@ -1,92 +1,180 @@
-# [AdminLTE - Bootstrap 5 Admin Dashboard](https://adminlte.io)
+# Sistema de Monitoreo de Estudiantes# [AdminLTE - Bootstrap 5 Admin Dashboard](https://adminlte.io)
 
-[![npm version](https://img.shields.io/npm/v/admin-lte/latest.svg)](https://www.npmjs.com/package/admin-lte)
+
+
+Sistema web educativo desarrollado sobre AdminLTE v4 para el seguimiento y gestión de notas académicas de estudiantes.[![npm version](https://img.shields.io/npm/v/admin-lte/latest.svg)](https://www.npmjs.com/package/admin-lte)
+
 [![Packagist](https://img.shields.io/packagist/v/almasaeed2010/adminlte.svg)](https://packagist.org/packages/almasaeed2010/adminlte)
-[![cdn version](https://data.jsdelivr.com/v1/package/npm/admin-lte/badge)](https://www.jsdelivr.com/package/npm/admin-lte)
+
+## Descripción[![cdn version](https://data.jsdelivr.com/v1/package/npm/admin-lte/badge)](https://www.jsdelivr.com/package/npm/admin-lte)
+
 [![Discord Invite](https://img.shields.io/badge/discord-join%20now-green)](https://discord.gg/jfdvjwFqfz)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/1277b36b-08f3-43fa-826a-4b4d24614b3c/deploy-status)](https://app.netlify.com/sites/adminlte-v4/deploys)
 
-**AdminLTE** is a fully responsive administration template. Based on **[Bootstrap 5](https://getbootstrap.com/)** framework and also the JavaScript plugins.
-Highly customizable and easy to use. Fits many screen resolutions from small mobile devices to large desktops.
+Este proyecto es un sistema de gestión educativa que permite:[![Netlify Status](https://api.netlify.com/api/v1/badges/1277b36b-08f3-43fa-826a-4b4d24614b3c/deploy-status)](https://app.netlify.com/sites/adminlte-v4/deploys)
 
-## What's New in v4.0.0-rc5
+
+
+- **Dashboard Principal**: Vista general de estadísticas estudiantiles**AdminLTE** is a fully responsive administration template. Based on **[Bootstrap 5](https://getbootstrap.com/)** framework and also the JavaScript plugins.
+
+- **Gestión de Estudiantes**: Lista completa de estudiantes con fotos e informaciónHighly customizable and easy to use. Fits many screen resolutions from small mobile devices to large desktops.
+
+- **Sistema de Notas**: Ingreso y análisis de calificaciones
+
+- **Gestión de Períodos**: Seguimiento de cuatro períodos académicos## What's New in v4.0.0-rc5
+
+- **Análisis Académico**: Dashboards con gráficos y estadísticas
 
 **Latest Release with Major Dependency Updates & Security Fixes** - Fresh improvements for better development experience:
 
+## Estructura del Proyecto
+
 - **Major Dependency Updates** - 17+ npm packages updated to latest versions
-- **Security Enhancements** - Fixed 2 critical vulnerabilities (axios DoS, form-data random function)
-- **Latest Tooling** - Updated to TypeScript 5.9.3, ESLint 9.37.0, Astro 5.14.4, and more
-- **Bootstrap 5.3.8** - Updated to the latest stable Bootstrap release
-- **ESLint 9.x Compatibility** - Removed deprecated `.eslintignore` file
-- **Zero Vulnerabilities** - All security issues resolved
 
-**Key Improvements:**
-- ✅ All dependencies updated to their absolute latest versions
-- ✅ Two major version bumps: cross-env 10.x and eslint-config-xo-typescript 9.x
-- ✅ Enhanced security with vulnerability fixes
-- ✅ Cleaner linting without deprecation warnings
-- ✅ Production-ready with enhanced stability
-- ✅ Faster builds with latest Rollup, Sass, and Terser
+```- **Security Enhancements** - Fixed 2 critical vulnerabilities (axios DoS, form-data random function)
 
-**Install the latest:**
-```bash
-npm install admin-lte@4.0.0-rc5
-```
+dist/- **Latest Tooling** - Updated to TypeScript 5.9.3, ESLint 9.37.0, Astro 5.14.4, and more
 
-See the [CHANGELOG.md](CHANGELOG.md) for complete details.
+├── index.html                 # Dashboard principal- **Bootstrap 5.3.8** - Updated to the latest stable Bootstrap release
 
-## Looking for Premium Templates?
+├── estudiantes/- **ESLint 9.x Compatibility** - Removed deprecated `.eslintignore` file
 
-AdminLTE.io just opened a new premium templates page. Hand picked to ensure the best quality and the most affordable
-prices. Visit <https://adminlte.io/premium> for more information.
+│   └── lista.html            # Gestión de estudiantes- **Zero Vulnerabilities** - All security issues resolved
 
-!["AdminLTE Presentation"](https://adminlte.io/AdminLTE3.png "AdminLTE Presentation")
+├── notas/
+
+│   ├── dashboard.html        # Análisis de notas**Key Improvements:**
+
+│   └── ingreso.html          # CRUD de calificaciones- ✅ All dependencies updated to their absolute latest versions
+
+├── periodos/- ✅ Two major version bumps: cross-env 10.x and eslint-config-xo-typescript 9.x
+
+│   ├── primero.html          # Primer período- ✅ Enhanced security with vulnerability fixes
+
+│   ├── segundo.html          # Segundo período- ✅ Cleaner linting without deprecation warnings
+
+│   ├── tercero.html          # Tercer período- ✅ Production-ready with enhanced stability
+
+│   └── cuarto.html           # Cuarto período- ✅ Faster builds with latest Rollup, Sass, and Terser
+
+├── assets/
+
+│   └── img/                  # Imágenes de estudiantes y logos**Install the latest:**
+
+├── css/```bash
+
+│   └── adminlte.css          # Estilos principalesnpm install admin-lte@4.0.0-rc5
+
+└── js/```
+
+    └── adminlte.js           # Funcionalidad JavaScript
+
+```See the [CHANGELOG.md](CHANGELOG.md) for complete details.
+
+
+
+## Características Técnicas## Looking for Premium Templates?
+
+
+
+- **Framework**: AdminLTE v4 con Bootstrap 5AdminLTE.io just opened a new premium templates page. Hand picked to ensure the best quality and the most affordable
+
+- **Gráficos**: Chart.js para visualizacionesprices. Visit <https://adminlte.io/premium> for more information.
+
+- **Iconos**: Bootstrap Icons
+
+- **Fuentes**: Source Sans 3!["AdminLTE Presentation"](https://adminlte.io/AdminLTE3.png "AdminLTE Presentation")
+
+- **Responsive**: Adaptable a dispositivos móviles
 
 **AdminLTE** has been carefully coded with clear comments in all of its JS, SCSS and HTML files.
-SCSS has been used to increase code customizability.
 
-## Quick start
+## FuncionalidadesSCSS has been used to increase code customizability.
 
-### Development
 
-To start developing with AdminLTE:
 
-1. **Install dependencies:** `npm install`
-2. **Start development server:** `npm start` *(opens browser at http://localhost:3000)*
-3. **Start coding!** Files auto-compile and refresh on changes
+### Dashboard Principal## Quick start
 
-### Production Build
+- Estadísticas de estudiantes activos
 
-To build for production:
+- Promedio general de notas### Development
 
-1. **Full production build:** `npm run production` *(includes linting and optimization)*
-2. **Quick build:** `npm run build` *(faster for development/testing)*
+- Gráficos de rendimiento académico
+
+- Acceso rápido a todas las seccionesTo start developing with AdminLTE:
+
+
+
+### Gestión de Estudiantes1. **Install dependencies:** `npm install`
+
+- Lista completa con fotos2. **Start development server:** `npm start` *(opens browser at http://localhost:3000)*
+
+- Filtros de búsqueda3. **Start coding!** Files auto-compile and refresh on changes
+
+- Información académica individual
+
+- Modal para agregar nuevos estudiantes### Production Build
+
+
+
+### Sistema de NotasTo build for production:
+
+- Ingreso de calificaciones por materia
+
+- Análisis estadístico de rendimiento1. **Full production build:** `npm run production` *(includes linting and optimization)*
+
+- Identificación de estudiantes en riesgo2. **Quick build:** `npm run build` *(faster for development/testing)*
+
+- Dashboard con métricas educativas
 
 ### Available Scripts
 
-- `npm start` - Start development server with file watching
-- `npm run build` - Build all assets for development
-- `npm run production` - Full production build with linting and bundlewatch
+### Períodos Académicos
+
+- Seguimiento por trimestres- `npm start` - Start development server with file watching
+
+- Estados: Completado, En progreso, Planificado- `npm run build` - Build all assets for development
+
+- Cronogramas y progreso por materia- `npm run production` - Full production build with linting and bundlewatch
+
 - `npm run lint` - Run all linters (JS, CSS, docs, lockfile)
-- `npm run css` - Build CSS only
+
+## Instalación- `npm run css` - Build CSS only
+
 - `npm run js` - Build JavaScript only
 
-## Browser Support
+1. Descargar o clonar el proyecto
+
+2. Servir desde un servidor web local## Browser Support
+
+3. Abrir `dist/index.html` en el navegador
 
 AdminLTE supports all modern browsers with the latest Bootstrap 5.3.7:
-- Chrome (latest)
+
+## Uso- Chrome (latest)
+
 - Firefox (latest)
-- Safari (latest)
+
+El sistema funciona completamente del lado del cliente con datos simulados. Para implementar funcionalidad real, integrar con:- Safari (latest)
+
 - Edge (latest)
 
-## Platform Support
+- Base de datos para persistencia
 
-AdminLTE v4 build scripts work cross-platform:
+- API backend para operaciones CRUD## Platform Support
+
+- Sistema de autenticación
+
+- Módulo de reportes en PDFAdminLTE v4 build scripts work cross-platform:
+
 - **Windows** - Command Prompt, PowerShell, Git Bash
-- **macOS** - Terminal, iTerm2
+
+## Créditos- **macOS** - Terminal, iTerm2
+
 - **Linux** - Bash, Zsh, and other Unix shells
 
-All npm scripts use cross-platform utilities to ensure consistent behavior across different operating systems.
+- Base: AdminLTE v4 por [AdminLTE.io](https://adminlte.io)
+
+- Adaptación educativa: Sistema personalizado para gestión académicaAll npm scripts use cross-platform utilities to ensure consistent behavior across different operating systems.
 
 ## Security & Production Deployment
 
