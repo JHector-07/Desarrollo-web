@@ -661,7 +661,7 @@
 
                 <!-- 🔽 Cuerpo con la gráfica -->
                 <div class="card-body bg-white text-dark rounded-2">
-                  <canvas id="graficaPromedio" style="height: 280px"></canvas>
+                  <div id="graficaPromedio" style="height: 280px"></div>
                 </div>
               </div>
             </div>
@@ -712,7 +712,14 @@
     ></script>
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
     <script src="./js/adminlte.js"></script>
-    <!--end::Required Plugin(AdminLTE)--><!--begin::OverlayScrollbars Configure-->
+    <!--end::Required Plugin(AdminLTE)-->
+    
+    <!-- Sistema de gestión de datos -->
+    <script src="./js/data-manager.js"></script>
+    <script src="./js/chart-manager.js"></script>
+    <script src="./js/force-init.js"></script>
+    
+    <!--begin::OverlayScrollbars Configure-->
     <script>
       const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
       const Default = {
@@ -777,81 +784,296 @@
       // IT'S ALL JUST JUNK FOR DEMO
       // ++++++++++++++++++++++++++++++++++++++++++
 
-      const sales_chart_options = {
+      // ==================== CONFIGURACIÓN INICIAL ====================
+      
+      // Scripts ya incluidos estáticamente - no es necesario cargar dinámicamente
+
+      // ==================== CONFIGURACIÓN DE GRÁFICAS ====================
+
+      // Configuración original (respaldo) para la gráfica de ventas
+      const sales_chart_options_original = {
         series: [
           {
-            name: 'Digital Goods',
-            data: [28, 48, 40, 19, 86, 27, 90],
+            name: 'Promedio de Notas',
+            data: [3.8, 4.0, 4.1, 4.2],
           },
           {
-            name: 'Electronics',
-            data: [65, 59, 80, 81, 56, 55, 40],
+            name: 'Meta Institucional',
+            data: [4.0, 4.0, 4.0, 4.0],
           },
         ],
         chart: {
-          height: 300,
+          height: 280,
           type: 'area',
           toolbar: {
             show: false,
           },
         },
         legend: {
-          show: false,
+          show: true,
+          position: 'top'
         },
-        colors: ['#0d6efd', '#20c997'],
+        colors: ['#0d6efd', '#28a745'],
         dataLabels: {
-          enabled: false,
+          enabled: true,
         },
         stroke: {
           curve: 'smooth',
+          width: 3
+        },
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.7,
+            opacityTo: 0.3,
+          }
         },
         xaxis: {
-          type: 'datetime',
-          categories: [
-            '2023-01-01',
-            '2023-02-01',
-            '2023-03-01',
-            '2023-04-01',
-            '2023-05-01',
-            '2023-06-01',
-            '2023-07-01',
-          ],
+          categories: ['1° Período', '2° Período', '3° Período', '4° Período'],
+          title: {
+            text: 'Períodos Académicos'
+          }
+        },
+        yaxis: {
+          min: 0,
+          max: 5,
+          title: {
+            text: 'Promedio de Calificaciones'
+          }
         },
         tooltip: {
-          x: {
-            format: 'MMMM yyyy',
+          y: {
+            formatter: function (val) {
+              return `Promedio: ${val.toFixed(2)}`;
+            }
           },
         },
+        title: {
+          text: 'Evolución del Rendimiento Académico',
+          align: 'center',
+          style: {
+            fontSize: '16px',
+            fontWeight: 'bold'
+          }
+        }
       };
 
-      const sales_chart = new ApexCharts(
-        document.querySelector('#revenue-chart'),
-        sales_chart_options,
-      );
-      sales_chart.render();
-    </script>
+      // ==================== INICIALIZACIÓN DINÁMICA ====================
 
-    <!-- jsvectormap -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"
-      integrity="sha256-/t1nN2956BT869E6H4V1dnt0X5pAQHPytli+1nTZm2Y="
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"
-      integrity="sha256-XPpPaZlU8S/HWf7FZLAncLg2SAkP8ScUTII89x9D3lY="
-      crossorigin="anonymous"
-    ></script>
+      function initializeDashboard() {
+        console.log('🚀 Inicializando Dashboard Principal...');
+        
+        // Verificar elemento
+        const chartElement = document.querySelector('#graficaPromedio');
+        if (!chartElement) {
+          console.error('❌ Elemento #graficaPromedio no encontrado');
+          return;
+        }
+        
+        console.log('✅ Elemento #graficaPromedio encontrado');
+        
+        // Verificar ApexCharts
+        if (typeof ApexCharts === 'undefined') {
+          console.error('❌ ApexCharts no está cargado');
+          return;
+        }
+        
+        console.log('✅ ApexCharts disponible');
+        
+        // Intentar con datos reales primero
+        if (window.dataManager && window.chartManager) {
+          console.log('📊 Usando sistema de gestión de datos...');
+          
+          try {
+            const estadisticas = window.dataManager.getEstadisticas();
+            console.log('📈 Estadísticas obtenidas:', estadisticas);
+            
+            window.chartsAPI.initMain();
+            updateMainDashboardStats();
+            
+          } catch (error) {
+            console.error('❌ Error con sistema de gestión:', error);
+            console.log('🔄 Fallback a gráfica simple...');
+            createSimpleChart();
+          }
+          
+        } else {
+          console.log('📈 Sistema de gestión no disponible, usando gráfica simple');
+          createSimpleChart();
+        }
+      }
+      
+      // Función de respaldo que crea una gráfica simple
+      function createSimpleChart() {
+        console.log('🎯 Creando gráfica simple...');
+        
+        const chartElement = document.querySelector('#graficaPromedio');
+        if (!chartElement) {
+          console.error('❌ Elemento no encontrado para gráfica simple');
+          return;
+        }
+        
+        // Limpiar elemento
+        chartElement.innerHTML = '';
+        
+        try {
+          const simpleChart = new ApexCharts(chartElement, {
+            series: [{
+              name: 'Promedio de Notas',
+              data: [3.8, 4.0, 4.1, 4.2]
+            }, {
+              name: 'Meta Institucional',
+              data: [4.0, 4.0, 4.0, 4.0]
+            }],
+            chart: {
+              height: 280,
+              type: 'area',
+              toolbar: { show: false }
+            },
+            colors: ['#0d6efd', '#28a745'],
+            dataLabels: { enabled: true },
+            stroke: { curve: 'smooth', width: 3 },
+            fill: {
+              type: 'gradient',
+              gradient: {
+                shadeIntensity: 1,
+                opacityFrom: 0.7,
+                opacityTo: 0.3
+              }
+            },
+            xaxis: {
+              categories: ['1° Período', '2° Período', '3° Período', '4° Período'],
+              title: { text: 'Períodos Académicos' }
+            },
+            yaxis: {
+              min: 0,
+              max: 5,
+              title: { text: 'Promedio de Calificaciones' }
+            },
+            title: {
+              text: 'Evolución del Rendimiento Académico',
+              align: 'center',
+              style: { fontSize: '16px', fontWeight: 'bold' }
+            },
+            legend: { show: true, position: 'top' }
+          });
+          
+          simpleChart.render();
+          console.log('✅ Gráfica simple creada exitosamente');
+          
+          // Guardar referencia global
+          window.mainChart = simpleChart;
+          
+        } catch (error) {
+          console.error('❌ Error creando gráfica simple:', error);
+          chartElement.innerHTML = '<div class="alert alert-warning">Error cargando gráfica</div>';
+        }
+      }
 
-    <!-- jsvectormap -->
-    <script>
-      // World map by jsVectorMap
-      new jsVectorMap({
-        selector: '#world-map',
-        map: 'world',
+      function initOriginalChart() {
+        const sales_chart = new ApexCharts(
+          document.querySelector('#graficaPromedio'),
+          sales_chart_options_original,
+        );
+        sales_chart.render();
+      }
+
+      function updateMainDashboardStats() {
+        if (!window.dataManager) return;
+        
+        const stats = window.dataManager.getEstadisticas();
+        const notas = window.dataManager.getNotas();
+        
+        // Actualizar cards del dashboard principal con datos académicos
+        updateMainStatCard('small-box-students', getUniqueStudents(notas).length);
+        updateMainStatCard('small-box-grades', stats.totales.totalNotas);
+        updateMainStatCard('small-box-average', stats.totales.promedioGeneral);
+        updateMainStatCard('small-box-subjects', stats.materias.length);
+        
+        console.log('📈 Estadísticas del dashboard principal actualizadas');
+      }
+
+      function updateMainStatCard(className, value) {
+        const element = document.querySelector(`.${className} .inner h3`);
+        if (element) {
+          element.textContent = typeof value === 'number' && value % 1 !== 0 
+            ? value.toFixed(2) 
+            : value;
+        }
+      }
+
+      function getUniqueStudents(notas) {
+        return [...new Set(notas.map(nota => nota.estudiante))];
+      }
+
+      // ==================== CONFIGURACIÓN DE EVENTOS ====================
+
+      // Configurar actualización automática cuando los datos cambien
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔍 DOM cargado, iniciando debug del dashboard principal...');
+        
+        // Debug inicial
+        console.log('📊 ApexCharts disponible:', typeof ApexCharts !== 'undefined');
+        console.log('📈 Elemento #graficaPromedio:', document.querySelector('#graficaPromedio'));
+        
+        // Función para verificar si los scripts están cargados
+        function waitForScripts() {
+          console.log('⏳ Verificando scripts...', {
+            dataManager: !!window.dataManager,
+            chartManager: !!window.chartManager,
+            notasAPI: !!window.notasAPI,
+            chartsAPI: !!window.chartsAPI
+          });
+          
+          if (window.dataManager && window.chartManager) {
+            console.log('✅ Scripts cargados correctamente');
+            
+            // Verificar si hay datos
+            const notas = window.dataManager.getNotas();
+            console.log('📊 Notas disponibles:', notas.length);
+            
+            if (notas.length === 0) {
+              console.log('📝 Creando datos de ejemplo...');
+              // Crear algunos datos de ejemplo
+              const ejemplos = [
+                { estudiante: 'Juan Pérez', materia: 'Matemáticas', periodo: 1, nota: 4.2, observaciones: 'Buen rendimiento' },
+                { estudiante: 'María García', materia: 'Física', periodo: 1, nota: 3.8, observaciones: '' },
+                { estudiante: 'Carlos López', materia: 'Química', periodo: 1, nota: 4.5, observaciones: 'Excelente' },
+                { estudiante: 'Ana Torres', materia: 'Matemáticas', periodo: 2, nota: 3.2, observaciones: 'Requiere refuerzo' },
+                { estudiante: 'Luis Martín', materia: 'Física', periodo: 2, nota: 4.0, observaciones: 'Buen progreso' },
+                { estudiante: 'Juan Pérez', materia: 'Matemáticas', periodo: 3, nota: 4.1, observaciones: 'Mejorando' },
+                { estudiante: 'María García', materia: 'Física', periodo: 3, nota: 4.2, observaciones: 'Excelente progreso' },
+                { estudiante: 'Carlos López', materia: 'Química', periodo: 4, nota: 4.6, observaciones: 'Sobresaliente' }
+              ];
+              
+              ejemplos.forEach(nota => {
+                window.notasAPI.create(nota);
+              });
+              
+              console.log('✅ Datos de ejemplo creados');
+            }
+            
+            // Intentar inicializar gráficas
+            initializeDashboard();
+            
+            // Configurar listener para cambios de datos
+            window.dataManager.onDataChange(function(event) {
+              console.log('🔄 Datos actualizados en dashboard principal');
+              updateMainDashboardStats();
+            });
+          } else {
+            console.log('⏳ Esperando scripts... Reintentando en 500ms');
+            setTimeout(waitForScripts, 500);
+          }
+        }
+        
+        // Iniciar verificación
+        waitForScripts();
       });
 
-      // Sparkline charts
+      // ==================== SPARKLINE CHARTS (Original) ====================
+
       const option_sparkline1 = {
         series: [
           {
@@ -876,9 +1098,6 @@
         },
         colors: ['#DCE6EC'],
       };
-
-      const sparkline1 = new ApexCharts(document.querySelector('#sparkline-1'), option_sparkline1);
-      sparkline1.render();
 
       const option_sparkline2 = {
         series: [
@@ -905,9 +1124,6 @@
         colors: ['#DCE6EC'],
       };
 
-      const sparkline2 = new ApexCharts(document.querySelector('#sparkline-2'), option_sparkline2);
-      sparkline2.render();
-
       const option_sparkline3 = {
         series: [
           {
@@ -933,54 +1149,137 @@
         colors: ['#DCE6EC'],
       };
 
-      const sparkline3 = new ApexCharts(document.querySelector('#sparkline-3'), option_sparkline3);
-      sparkline3.render();
+      // Renderizar sparklines
+      setTimeout(() => {
+        const sparkline1 = new ApexCharts(document.querySelector('#sparkline-1'), option_sparkline1);
+        sparkline1.render();
+
+        const sparkline2 = new ApexCharts(document.querySelector('#sparkline-2'), option_sparkline2);
+        sparkline2.render();
+
+        const sparkline3 = new ApexCharts(document.querySelector('#sparkline-3'), option_sparkline3);
+        sparkline3.render();
+      }, 1500);
+
+      // ==================== API PARA USO EXTERNO ====================
+
+      window.mainDashboardAPI = {
+        refresh: function() {
+          console.log('🔄 Refrescando dashboard principal...');
+          if (window.chartsAPI) {
+            window.chartsAPI.update();
+          }
+          updateMainDashboardStats();
+        },
+        
+        switchToAcademicMode: function() {
+          if (window.chartManager && window.dataManager) {
+            console.log('🎓 Cambiando a modo académico...');
+            window.chartsAPI.initMain();
+            updateMainDashboardStats();
+          }
+        },
+        
+        switchToOriginalMode: function() {
+          console.log('📊 Cambiando a modo original...');
+          initOriginalChart();
+        },
+        
+        // Nueva función de debug
+        debug: function() {
+          console.log('🔍 === DEBUG DASHBOARD PRINCIPAL ===');
+          console.log('📊 ApexCharts:', typeof ApexCharts !== 'undefined' ? '✅ Disponible' : '❌ No disponible');
+          console.log('📈 Elemento #graficaPromedio:', document.querySelector('#graficaPromedio') ? '✅ Encontrado' : '❌ No encontrado');
+          console.log('🔧 DataManager:', window.dataManager ? '✅ Disponible' : '❌ No disponible');
+          console.log('📊 ChartManager:', window.chartManager ? '✅ Disponible' : '❌ No disponible');
+          console.log('🎯 NotasAPI:', window.notasAPI ? '✅ Disponible' : '❌ No disponible');
+          console.log('📈 ChartsAPI:', window.chartsAPI ? '✅ Disponible' : '❌ No disponible');
+          
+          if (window.dataManager) {
+            const notas = window.dataManager.getNotas();
+            const stats = window.dataManager.getEstadisticas();
+            console.log('📊 Datos disponibles:', {
+              totalNotas: notas.length,
+              promedioGeneral: stats.totales.promedioGeneral,
+              periodos: stats.periodos
+            });
+          }
+          
+          console.log('🔍 === FIN DEBUG ===');
+        },
+        
+        // Función para forzar recreación de gráfica
+        forceChart: function() {
+          console.log('🔧 Forzando creación de gráfica...');
+          createSimpleChart();
+        },
+        
+        // Función para recrear con datos reales
+        recreateWithData: function() {
+          console.log('🔄 Recreando con datos reales...');
+          if (window.dataManager && window.chartsAPI) {
+            window.chartsAPI.initMain();
+          } else {
+            console.log('⚠️ Sistema no disponible, usando gráfica simple');
+            createSimpleChart();
+          }
+        }
+      };
+
+      console.log('✅ Dashboard Principal configurado con integración académica');
+      console.log('🔧 Debug disponible: window.mainDashboardAPI.debug()');
+      console.log('🎯 Forzar gráfica: window.mainDashboardAPI.forceChart()');
+      console.log('🔄 Recrear con datos: window.mainDashboardAPI.recreateWithData()');
     </script>
 
+    <!-- jsvectormap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"
+      integrity="sha256-/t1nN2956BT869E6H4V1dnt0X5pAQHPytli+1nTZm2Y="
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"
+      integrity="sha256-XPpPaZlU8S/HWf7FZLAncLg2SAkP8ScUTII89x9D3lY="
+      crossorigin="anonymous"
+    ></script>
 
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsvectormap -->
+    <script>
+      // World map by jsVectorMap
+      new jsVectorMap({
+        selector: '#world-map',
+        map: 'world',
+      });
+    </script>
 
-<!-- Script para el gráfico de promedios -->
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  const ctx = document.getElementById('graficaPromedio').getContext('2d');
-
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['1° Eval', '2° Eval', '3° Eval', 'Final'],
-      datasets: [{
-        label: 'Promedio de notas',
-        data: [7.5, 8.0, 6.8, 7.4], // <- aquí pones tus valores reales
-        backgroundColor: '#0d6efd'
-      }]
-    },
-    options: {
-      responsive: true,
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: 10
-        }
-      },
-      plugins: {
-        legend: {
-          display: false
-        },
-        title: {
-          display: true,
-          text: 'Desempeño en Matemáticas'
-        }
-      }
-    }
-  });
-</script>
-
-
-</body>
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
 </html>
+    </script>
+    </script>
+
+    <!-- jsvectormap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"
+      integrity="sha256-/t1nN2956BT869E6H4V1dnt0X5pAQHPytli+1nTZm2Y="
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"
+      integrity="sha256-XPpPaZlU8S/HWf7FZLAncLg2SAkP8ScUTII89x9D3lY="
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- jsvectormap -->
+    <script>
+      // World map by jsVectorMap
+      new jsVectorMap({
+        selector: '#world-map',
+        map: 'world',
+      });
+    </script>
 
     <!--end::Script-->
   </body>

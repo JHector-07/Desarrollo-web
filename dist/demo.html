@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Integración CRUD-Gráficas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .demo-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-ok { background-color: #28a745; }
+        .status-error { background-color: #dc3545; }
+        .status-warning { background-color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">🎯 Demo - Sistema de Integración CRUD-Gráficas</h1>
+                <p class="text-center text-muted">Demostración del funcionamiento automático entre operaciones CRUD y actualización de gráficas</p>
+            </div>
+        </div>
+
+        <!-- Estado del Sistema -->
+        <div class="demo-section">
+            <h3>📊 Estado del Sistema</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Módulos Cargados:</h5>
+                    <ul class="list-unstyled">
+                        <li><span id="status-datamanager" class="status-indicator status-error"></span>DataManager</li>
+                        <li><span id="status-chartmanager" class="status-indicator status-error"></span>ChartManager</li>
+                        <li><span id="status-api" class="status-indicator status-error"></span>NotasAPI</li>
+                        <li><span id="status-charts" class="status-indicator status-error"></span>ChartsAPI</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Estadísticas Actuales:</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Total Notas:</strong> <span id="total-notas">0</span></li>
+                        <li><strong>Promedio General:</strong> <span id="promedio-general">0.00</span></li>
+                        <li><strong>Estudiantes Únicos:</strong> <span id="total-estudiantes">0</span></li>
+                        <li><strong>Materias Activas:</strong> <span id="total-materias">0</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo CRUD -->
+        <div class="demo-section">
+            <h3>✏️ Demo de Operaciones CRUD</h3>
+            <p>Realiza operaciones y observa cómo se actualizan las estadísticas automáticamente:</p>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label class="form-label">Estudiante:</label>
+                        <select class="form-select" id="demo-estudiante">
+                            <option value="Juan Pérez">Juan Pérez</option>
+                            <option value="María García">María García</option>
+                            <option value="Carlos López">Carlos López</option>
+                            <option value="Ana Torres">Ana Torres</option>
+                            <option value="Luis Martín">Luis Martín</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Materia:</label>
+                                <select class="form-select" id="demo-materia">
+                                    <option value="Matemáticas">Matemáticas</option>
+                                    <option value="Física">Física</option>
+                                    <option value="Química">Química</option>
+                                    <option value="Historia">Historia</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Período:</label>
+                                <select class="form-select" id="demo-periodo">
+                                    <option value="1">1° Período</option>
+                                    <option value="2">2° Período</option>
+                                    <option value="3">3° Período</option>
+                                    <option value="4">4° Período</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Nota (0.0 - 5.0):</label>
+                                <input type="number" class="form-control" id="demo-nota" min="0" max="5" step="0.1" value="4.0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <button class="btn btn-primary" onclick="crearNotaDemo()">➕ Crear Nota</button>
+                        <button class="btn btn-danger ms-2" onclick="eliminarUltimaNota()">🗑️ Eliminar Última Nota</button>
+                        <button class="btn btn-warning ms-2" onclick="limpiarDatos()">🧹 Limpiar Datos</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">📈 Estado de la Nota</div>
+                        <div class="card-body text-center">
+                            <div id="estado-nota" class="h4">-</div>
+                            <small class="text-muted">Se actualiza en tiempo real</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log de Eventos -->
+        <div class="demo-section">
+            <h3>📝 Log de Eventos</h3>
+            <p>Observa los eventos que se generan automáticamente:</p>
+            <div class="bg-dark text-light p-3 rounded" style="height: 200px; overflow-y: scroll;">
+                <div id="event-log"></div>
+            </div>
+            <button class="btn btn-secondary btn-sm mt-2" onclick="limpiarLog()">Limpiar Log</button>
+        </div>
+
+        <!-- Enlaces a Páginas -->
+        <div class="demo-section">
+            <h3>🔗 Páginas del Sistema</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">🎓 Dashboard Principal</h5>
+                            <p class="card-text">Gráficas generales del sistema con datos académicos reales.</p>
+                            <a href="./index.html" class="btn btn-primary" target="_blank">Abrir Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">📝 CRUD de Notas</h5>
+                            <p class="card-text">Gestión completa de notas estudiantiles con validaciones.</p>
+                            <a href="./notas/ingreso.html" class="btn btn-success" target="_blank">Abrir CRUD</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">📊 Dashboard de Notas</h5>
+                            <p class="card-text">Gráficas específicas del rendimiento académico.</p>
+                            <a href="./notas/dashboard.html" class="btn btn-info" target="_blank">Abrir Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="demo-section">
+            <h3>📋 Instrucciones</h3>
+            <ol>
+                <li><strong>Verifica el estado del sistema</strong> en la sección superior (indicadores deben estar verdes)</li>
+                <li><strong>Crea notas</strong> usando el formulario demo y observa cómo se actualizan las estadísticas</li>
+                <li><strong>Observa el log de eventos</strong> para ver la comunicación entre módulos</li>
+                <li><strong>Abre las páginas del sistema</strong> en nuevas pestañas y verifica la sincronización</li>
+                <li><strong>Realiza operaciones CRUD</strong> en una página y observa las actualizaciones en otras</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/data-manager.js"></script>
+    <script src="./js/chart-manager.js"></script>
+    
+    <script>
+        // ==================== INICIALIZACIÓN ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando demo...');
+            
+            // Verificar estado del sistema cada segundo
+            setInterval(verificarEstadoSistema, 1000);
+            
+            // Configurar listeners
+            setupEventListeners();
+            
+            // Actualizar estado inicial
+            setTimeout(() => {
+                verificarEstadoSistema();
+                actualizarEstadisticas();
+            }, 500);
+        });
+
+        // ==================== VERIFICACIÓN DE ESTADO ====================
+        
+        function verificarEstadoSistema() {
+            // DataManager
+            const statusDataManager = document.getElementById('status-datamanager');
+            if (window.dataManager) {
+                statusDataManager.className = 'status-indicator status-ok';
+            } else {
+                statusDataManager.className = 'status-indicator status-error';
+            }
+            
+            // ChartManager
+            const statusChartManager = document.getElementById('status-chartmanager');
+            if (window.chartManager) {
+                statusChartManager.className = 'status-indicator status-ok';
+            } else {
+                statusChartManager.className = 'status-indicator status-error';
+            }
+            
+            // NotasAPI
+            const statusAPI = document.getElementById('status-api');
+            if (window.notasAPI) {
+                statusAPI.className = 'status-indicator status-ok';
+            } else {
+                statusAPI.className = 'status-indicator status-error';
+            }
+            
+            // ChartsAPI
+            const statusCharts = document.getElementById('status-charts');
+            if (window.chartsAPI) {
+                statusCharts.className = 'status-indicator status-ok';
+            } else {
+                statusCharts.className = 'status-indicator status-error';
+            }
+        }
+
+        // ==================== ACTUALIZACIÓN DE ESTADÍSTICAS ====================
+        
+        function actualizarEstadisticas() {
+            if (!window.notasAPI) return;
+            
+            const notas = window.notasAPI.getAll();
+            const stats = window.notasAPI.getStats();
+            
+            // Estudiantes únicos
+            const estudiantesUnicos = [...new Set(notas.map(n => n.estudiante))];
+            
+            // Materias únicas
+            const materiasUnicas = [...new Set(notas.map(n => n.materia))];
+            
+            // Actualizar DOM
+            document.getElementById('total-notas').textContent = notas.length;
+            document.getElementById('promedio-general').textContent = stats.totales.promedioGeneral.toFixed(2);
+            document.getElementById('total-estudiantes').textContent = estudiantesUnicos.length;
+            document.getElementById('total-materias').textContent = materiasUnicas.length;
+        }
+
+        // ==================== LISTENERS DE EVENTOS ====================
+        
+        function setupEventListeners() {
+            // Listener para cambio de nota en tiempo real
+            document.getElementById('demo-nota').addEventListener('input', function() {
+                const nota = parseFloat(this.value);
+                let estado = '';
+                let badgeClass = '';
+                
+                if (!isNaN(nota)) {
+                    if (nota >= 4.5) {
+                        estado = 'Excelente';
+                        badgeClass = 'bg-success';
+                    } else if (nota >= 4.0) {
+                        estado = 'Bueno';
+                        badgeClass = 'bg-primary';
+                    } else if (nota >= 3.5) {
+                        estado = 'Regular';
+                        badgeClass = 'bg-warning';
+                    } else if (nota >= 3.0) {
+                        estado = 'Bajo';
+                        badgeClass = 'bg-secondary';
+                    } else {
+                        estado = 'Reprobado';
+                        badgeClass = 'bg-danger';
+                    }
+                    
+                    document.getElementById('estado-nota').innerHTML = 
+                        `<span class="badge ${badgeClass}">${estado}</span>`;
+                }
+            });
+            
+            // Listener para cambios de datos
+            if (window.dataManager) {
+                window.dataManager.onDataChange(function(event) {
+                    logEvent(`📊 Evento: ${event.detail.type}`, event.detail.data);
+                    actualizarEstadisticas();
+                });
+            }
+        }
+
+        // ==================== FUNCIONES DEMO ====================
+        
+        function crearNotaDemo() {
+            if (!window.notasAPI) {
+                logEvent('❌ Error: notasAPI no disponible', null);
+                return;
+            }
+            
+            const notaData = {
+                estudiante: document.getElementById('demo-estudiante').value,
+                materia: document.getElementById('demo-materia').value,
+                periodo: parseInt(document.getElementById('demo-periodo').value),
+                nota: parseFloat(document.getElementById('demo-nota').value),
+                observaciones: 'Nota creada desde demo'
+            };
+            
+            const resultado = window.notasAPI.create(notaData);
+            
+            if (resultado) {
+                logEvent('✅ Nota creada exitosamente', resultado);
+            } else {
+                logEvent('❌ Error al crear nota', null);
+            }
+        }
+        
+        function eliminarUltimaNota() {
+            if (!window.notasAPI) {
+                logEvent('❌ Error: notasAPI no disponible', null);
+                return;
+            }
+            
+            const notas = window.notasAPI.getAll();
+            if (notas.length === 0) {
+                logEvent('⚠️ No hay notas para eliminar', null);
+                return;
+            }
+            
+            const ultimaNota = notas[notas.length - 1];
+            const resultado = window.notasAPI.delete(ultimaNota.id);
+            
+            if (resultado) {
+                logEvent('🗑️ Nota eliminada exitosamente', resultado);
+            } else {
+                logEvent('❌ Error al eliminar nota', null);
+            }
+        }
+        
+        function limpiarDatos() {
+            if (!window.dataManager) {
+                logEvent('❌ Error: dataManager no disponible', null);
+                return;
+            }
+            
+            window.dataManager.clearData();
+            logEvent('🧹 Datos limpiados', null);
+        }
+
+        // ==================== LOG DE EVENTOS ====================
+        
+        function logEvent(message, data) {
+            const logContainer = document.getElementById('event-log');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `
+                <strong>[${timestamp}]</strong> ${message}
+                ${data ? `<br><small style="color: #aaa;">${JSON.stringify(data, null, 2)}</small>` : ''}
+            `;
+            logEntry.style.marginBottom = '8px';
+            logEntry.style.borderBottom = '1px solid #333';
+            logEntry.style.paddingBottom = '4px';
+            
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function limpiarLog() {
+            document.getElementById('event-log').innerHTML = '';
+            logEvent('📝 Log limpiado', null);
+        }
+
+        // Log inicial
+        setTimeout(() => {
+            logEvent('🚀 Demo iniciado', null);
+        }, 1000);
+    </script>
+</body>
+</html>

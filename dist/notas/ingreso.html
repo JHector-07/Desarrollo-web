@@ -545,78 +545,380 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"></script>
     <script src="../js/adminlte.js"></script>
     
+    <!-- Sistema de gestión de datos -->
+    <script src="../js/data-manager.js"></script>
+    <script src="../js/chart-manager.js"></script>
+    
     <!--begin::Custom JavaScript-->
     <script>
-      function filtrarRegistros() {
-        const materia = document.getElementById('filtroMateria').value;
-        const periodo = document.getElementById('filtroPeriodo').value;
-        const estudiante = document.getElementById('buscarEstudiante').value.toLowerCase();
+      // ==================== VARIABLES GLOBALES ====================
+      let currentEditingId = null;
+      let allNotas = [];
+      
+      // ==================== INICIALIZACIÓN ====================
+      document.addEventListener('DOMContentLoaded', function() {
+        // Cargar datos iniciales
+        loadNotasTable();
         
-        console.log('Filtros aplicados:', { materia, periodo, estudiante });
-        // Aquí iría la lógica de filtrado real
-        alert('Función de filtrado activada. En una implementación real aquí se filtrarían los datos.');
+        // Configurar listeners para cambios de datos
+        if (window.dataManager) {
+          window.dataManager.onDataChange(function(event) {
+            console.log('📊 Datos actualizados, recargando tabla');
+            loadNotasTable();
+            showNotification('success', 'Las gráficas se han actualizado automáticamente');
+          });
+        }
+        
+        // Configurar validación en tiempo real de nota
+        setupNotaValidation();
+      });
+      
+      // ==================== GESTIÓN DE TABLA ====================
+      
+      function loadNotasTable() {
+        if (!window.notasAPI) {
+          console.error('❌ notasAPI no disponible');
+          return;
+        }
+        
+        const notas = window.notasAPI.getAll();
+        allNotas = notas;
+        renderNotasTable(notas);
+        updateStatCards(notas);
+      }
+      
+      function renderNotasTable(notas) {
+        const tbody = document.querySelector('#notasTable tbody');
+        if (!tbody) {
+          console.warn('⚠️ Tabla de notas no encontrada');
+          return;
+        }
+        
+        if (notas.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center text-muted">
+                <i class="bi bi-inbox"></i><br>
+                No hay notas registradas
+              </td>
+            </tr>
+          `;
+          return;
+        }
+        
+        tbody.innerHTML = notas.map(nota => `
+          <tr>
+            <td>${nota.id}</td>
+            <td>${nota.estudiante}</td>
+            <td>${nota.materia}</td>
+            <td>${nota.periodo}°</td>
+            <td>
+              <span class="badge ${getNotaBadgeClass(nota.nota)}">
+                ${parseFloat(nota.nota).toFixed(1)}
+              </span>
+            </td>
+            <td>${nota.fecha}</td>
+            <td>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-primary btn-sm" onclick="editarNota(${nota.id})" title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="eliminarNota(${nota.id})" title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+      
+      function getNotaBadgeClass(nota) {
+        const notaNum = parseFloat(nota);
+        if (notaNum >= 4.5) return 'bg-success';
+        if (notaNum >= 4.0) return 'bg-primary';
+        if (notaNum >= 3.5) return 'bg-warning';
+        if (notaNum >= 3.0) return 'bg-secondary';
+        return 'bg-danger';
+      }
+      
+      function updateStatCards(notas) {
+        const stats = {
+          total: notas.length,
+          promedio: notas.length > 0 ? 
+            (notas.reduce((sum, n) => sum + parseFloat(n.nota), 0) / notas.length).toFixed(2) : 0,
+          aprobados: notas.filter(n => parseFloat(n.nota) >= 3.0).length,
+          reprobados: notas.filter(n => parseFloat(n.nota) < 3.0).length
+        };
+        
+        // Actualizar cards si existen
+        const totalCard = document.querySelector('#totalNotas');
+        const promedioCard = document.querySelector('#promedioGeneral');
+        const aprobadosCard = document.querySelector('#totalAprobados');
+        const reprobadosCard = document.querySelector('#totalReprobados');
+        
+        if (totalCard) totalCard.textContent = stats.total;
+        if (promedioCard) promedioCard.textContent = stats.promedio;
+        if (aprobadosCard) aprobadosCard.textContent = stats.aprobados;
+        if (reprobadosCard) reprobadosCard.textContent = stats.reprobados;
+      }
+      
+      // ==================== FUNCIONES CRUD ====================
+      
+      function filtrarRegistros() {
+        const materia = document.getElementById('filtroMateria')?.value || '';
+        const periodo = document.getElementById('filtroPeriodo')?.value || '';
+        const estudiante = document.getElementById('buscarEstudiante')?.value || '';
+        
+        const filtros = {};
+        if (materia) filtros.materia = materia;
+        if (periodo) filtros.periodo = periodo;
+        if (estudiante) filtros.estudiante = estudiante;
+        
+        console.log('🔍 Aplicando filtros:', filtros);
+        
+        const notasFiltradas = window.notasAPI.getAll(filtros);
+        renderNotasTable(notasFiltradas);
+        
+        showNotification('info', `Mostrando ${notasFiltradas.length} resultado(s)`);
       }
       
       function editarNota(id) {
-        console.log('Editando nota ID:', id);
-        // Aquí iría la lógica para abrir el modal de edición
-        alert(`Editando nota ID: ${id}. En una implementación real se abriría un modal de edición.`);
+        const nota = allNotas.find(n => n.id === id);
+        if (!nota) {
+          showNotification('error', 'Nota no encontrada');
+          return;
+        }
+        
+        currentEditingId = id;
+        
+        // Llenar formulario con datos actuales
+        document.getElementById('estudianteSelect').value = nota.estudiante;
+        document.getElementById('materiaSelect').value = nota.materia;
+        document.getElementById('periodoSelect').value = nota.periodo;
+        document.getElementById('notaInput').value = nota.nota;
+        document.getElementById('observaciones').value = nota.observaciones || '';
+        
+        // Cambiar título del modal
+        document.querySelector('#modalNuevaNota .modal-title').textContent = 'Editar Nota';
+        document.querySelector('#btnGuardarNota').textContent = 'Actualizar Nota';
+        
+        // Mostrar modal
+        const modal = new bootstrap.Modal(document.getElementById('modalNuevaNota'));
+        modal.show();
+        
+        console.log('✏️ Editando nota ID:', id);
       }
       
       function eliminarNota(id) {
-        if (confirm('¿Está seguro de que desea eliminar esta nota?')) {
-          console.log('Eliminando nota ID:', id);
-          // Aquí iría la lógica de eliminación
-          alert(`Nota ID: ${id} eliminada. En una implementación real se eliminaría de la base de datos.`);
+        const nota = allNotas.find(n => n.id === id);
+        if (!nota) {
+          showNotification('error', 'Nota no encontrada');
+          return;
+        }
+        
+        // Mostrar modal de confirmación personalizado
+        const confirmMessage = `¿Está seguro de que desea eliminar la nota de ${nota.estudiante} en ${nota.materia}?`;
+        
+        if (confirm(confirmMessage)) {
+          const resultado = window.notasAPI.delete(id);
+          
+          if (resultado) {
+            showNotification('success', 'Nota eliminada exitosamente');
+            console.log('🗑️ Nota eliminada:', resultado);
+          } else {
+            showNotification('error', 'Error al eliminar la nota');
+          }
         }
       }
       
       function guardarNota() {
+        // Obtener datos del formulario
         const estudiante = document.getElementById('estudianteSelect').value;
         const materia = document.getElementById('materiaSelect').value;
         const periodo = document.getElementById('periodoSelect').value;
         const nota = document.getElementById('notaInput').value;
         const observaciones = document.getElementById('observaciones').value;
         
+        // Validaciones
         if (!estudiante || !materia || !periodo || !nota) {
-          alert('Por favor complete todos los campos obligatorios.');
+          showNotification('error', 'Por favor complete todos los campos obligatorios');
           return;
         }
         
-        if (nota < 0 || nota > 5) {
-          alert('La nota debe estar entre 0.0 y 5.0');
+        const notaNum = parseFloat(nota);
+        if (isNaN(notaNum) || notaNum < 0 || notaNum > 5) {
+          showNotification('error', 'La nota debe estar entre 0.0 y 5.0');
           return;
         }
         
-        console.log('Guardando nota:', { estudiante, materia, periodo, nota, observaciones });
+        const notaData = {
+          estudiante,
+          materia,
+          periodo: parseInt(periodo),
+          nota: notaNum,
+          observaciones
+        };
         
-        // Simular guardado exitoso
-        alert('Nota guardada exitosamente!');
+        let resultado;
+        let accion;
         
-        // Cerrar modal y limpiar formulario
-        const modal = bootstrap.Modal.getInstance(document.getElementById('modalNuevaNota'));
-        modal.hide();
-        document.getElementById('formNuevaNota').reset();
+        if (currentEditingId) {
+          // Actualizar nota existente
+          resultado = window.notasAPI.update(currentEditingId, notaData);
+          accion = 'actualizada';
+        } else {
+          // Crear nueva nota
+          resultado = window.notasAPI.create(notaData);
+          accion = 'guardada';
+        }
         
-        // En una implementación real, aquí se actualizaría la tabla
+        if (resultado) {
+          showNotification('success', `Nota ${accion} exitosamente`);
+          
+          // Cerrar modal y limpiar formulario
+          const modal = bootstrap.Modal.getInstance(document.getElementById('modalNuevaNota'));
+          modal.hide();
+          limpiarFormulario();
+          
+          console.log(`💾 Nota ${accion}:`, resultado);
+        } else {
+          showNotification('error', `Error al ${accion.replace('a', 'ar')} la nota`);
+        }
       }
       
-      // Actualizar estado de la nota según el valor ingresado
-      document.getElementById('notaInput').addEventListener('input', function() {
-        const nota = parseFloat(this.value);
-        let estado = '';
+      function limpiarFormulario() {
+        document.getElementById('formNuevaNota').reset();
+        currentEditingId = null;
         
-        if (nota >= 3.0) {
-          estado = 'Aprobado';
-        } else if (nota >= 2.5) {
-          estado = 'En Riesgo';
-        } else {
-          estado = 'Reprobado';
+        // Restaurar título del modal
+        document.querySelector('#modalNuevaNota .modal-title').textContent = 'Nueva Nota';
+        document.querySelector('#btnGuardarNota').textContent = 'Guardar Nota';
+      }
+      
+      // ==================== VALIDACIONES ====================
+      
+      function setupNotaValidation() {
+        const notaInput = document.getElementById('notaInput');
+        if (!notaInput) return;
+        
+        notaInput.addEventListener('input', function() {
+          const nota = parseFloat(this.value);
+          let estado = '';
+          let badgeClass = '';
+          
+          if (!isNaN(nota)) {
+            if (nota >= 4.5) {
+              estado = 'Excelente';
+              badgeClass = 'bg-success';
+            } else if (nota >= 4.0) {
+              estado = 'Bueno';
+              badgeClass = 'bg-primary';
+            } else if (nota >= 3.5) {
+              estado = 'Regular';
+              badgeClass = 'bg-warning';
+            } else if (nota >= 3.0) {
+              estado = 'Bajo';
+              badgeClass = 'bg-secondary';
+            } else {
+              estado = 'Reprobado';
+              badgeClass = 'bg-danger';
+            }
+            
+            // Mostrar estado en tiempo real si existe el elemento
+            const estadoElement = document.getElementById('estadoNota');
+            if (estadoElement) {
+              estadoElement.innerHTML = `<span class="badge ${badgeClass}">${estado}</span>`;
+            }
+          }
+        });
+      }
+      
+      // ==================== UTILIDADES ====================
+      
+      function showNotification(type, message) {
+        // Crear notificación toast
+        const toastHtml = `
+          <div class="toast align-items-center text-bg-${type === 'error' ? 'danger' : type} border-0" role="alert">
+            <div class="d-flex">
+              <div class="toast-body">
+                <i class="bi bi-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                ${message}
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+          </div>
+        `;
+        
+        // Agregar al container de toasts
+        let toastContainer = document.querySelector('.toast-container');
+        if (!toastContainer) {
+          toastContainer = document.createElement('div');
+          toastContainer.className = 'toast-container position-fixed top-0 end-0 p-3';
+          document.body.appendChild(toastContainer);
         }
         
-        // Aquí se podría mostrar el estado en tiempo real
-        console.log('Estado calculado:', estado);
+        toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+        
+        // Mostrar toast
+        const toastElement = toastContainer.lastElementChild;
+        const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+        toast.show();
+        
+        // Limpiar después de mostrar
+        toastElement.addEventListener('hidden.bs.toast', function() {
+          toastElement.remove();
+        });
+      }
+      
+      // Limpiar formulario cuando se cierre el modal
+      document.getElementById('modalNuevaNota')?.addEventListener('hidden.bs.modal', function() {
+        limpiarFormulario();
       });
+      
+      // ==================== FUNCIONES EXPORTAR/IMPORTAR ====================
+      
+      function exportarDatos() {
+        const data = window.dataManager.exportData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `notas_utec_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        
+        URL.revokeObjectURL(url);
+        showNotification('success', 'Datos exportados exitosamente');
+      }
+      
+      function importarDatos(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            const success = window.dataManager.importData(data);
+            
+            if (success) {
+              showNotification('success', 'Datos importados exitosamente');
+              loadNotasTable();
+            } else {
+              showNotification('error', 'Error al importar datos');
+            }
+          } catch (error) {
+            showNotification('error', 'Archivo no válido');
+            console.error('Error al importar:', error);
+          }
+        };
+        reader.readAsText(file);
+        
+        // Limpiar input
+        event.target.value = '';
+      }
+      
+      console.log('✅ Sistema CRUD con integración de gráficas inicializado');
     </script>
     <!--end::Custom JavaScript-->
   </body>

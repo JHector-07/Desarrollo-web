@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Sistema CRUD-Gráficas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>🔍 Debug del Sistema</h1>
+        <p>Esta página te ayudará a diagnosticar problemas con las gráficas</p>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Estado del Sistema</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="debug-info"></div>
+                        <button class="btn btn-primary" onclick="runDebug()">🔄 Ejecutar Debug</button>
+                        <button class="btn btn-success ms-2" onclick="initializeData()">📊 Inicializar Datos</button>
+                        <button class="btn btn-warning ms-2" onclick="clearAllData()">🧹 Limpiar Todo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Datos Actuales</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre id="data-display" class="bg-light p-3"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Acciones Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="./index.html" class="btn btn-info" target="_blank">📈 Abrir Dashboard Principal</a>
+                        <a href="./notas/dashboard.html" class="btn btn-success ms-2" target="_blank">📊 Dashboard de Notas</a>
+                        <a href="./notas/ingreso.html" class="btn btn-warning ms-2" target="_blank">📝 CRUD de Notas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/data-manager.js"></script>
+    <script src="./js/chart-manager.js"></script>
+    
+    <script>
+        function runDebug() {
+            const debugInfo = document.getElementById('debug-info');
+            const dataDisplay = document.getElementById('data-display');
+            
+            let info = '<h6>🔍 Diagnóstico del Sistema:</h6><ul>';
+            
+            // Verificar DataManager
+            if (window.dataManager) {
+                info += '<li class="text-success">✅ DataManager cargado correctamente</li>';
+                
+                const notas = window.dataManager.getNotas();
+                const estadisticas = window.dataManager.getEstadisticas();
+                
+                info += `<li>📊 Total de notas: ${notas.length}</li>`;
+                info += `<li>📈 Promedio general: ${estadisticas.totales.promedioGeneral}</li>`;
+                info += `<li>👥 Total estudiantes únicos: ${getUniqueStudents(notas).length}</li>`;
+                
+                // Mostrar datos completos
+                dataDisplay.textContent = JSON.stringify({
+                    notas: notas,
+                    estadisticas: estadisticas
+                }, null, 2);
+                
+            } else {
+                info += '<li class="text-danger">❌ DataManager NO cargado</li>';
+            }
+            
+            // Verificar ChartManager
+            if (window.chartManager) {
+                info += '<li class="text-success">✅ ChartManager cargado correctamente</li>';
+                const chartInfo = window.chartManager.getChartsInfo();
+                info += `<li>📈 Gráficas activas: ${chartInfo.totalCharts}</li>`;
+                info += `<li>🔧 Inicializado: ${chartInfo.isInitialized ? 'Sí' : 'No'}</li>`;
+            } else {
+                info += '<li class="text-danger">❌ ChartManager NO cargado</li>';
+            }
+            
+            // Verificar APIs
+            if (window.notasAPI) {
+                info += '<li class="text-success">✅ NotasAPI disponible</li>';
+            } else {
+                info += '<li class="text-danger">❌ NotasAPI NO disponible</li>';
+            }
+            
+            if (window.chartsAPI) {
+                info += '<li class="text-success">✅ ChartsAPI disponible</li>';
+            } else {
+                info += '<li class="text-danger">❌ ChartsAPI NO disponible</li>';
+            }
+            
+            // Verificar localStorage
+            const storedNotas = localStorage.getItem('utec_notas');
+            if (storedNotas) {
+                const parsedNotas = JSON.parse(storedNotas);
+                info += `<li>💾 Datos en localStorage: ${parsedNotas.length} notas</li>`;
+            } else {
+                info += '<li class="text-warning">⚠️ No hay datos en localStorage</li>';
+            }
+            
+            info += '</ul>';
+            
+            // Agregar recomendaciones
+            info += '<h6>💡 Recomendaciones:</h6><ul>';
+            
+            if (!window.dataManager) {
+                info += '<li class="text-danger">🔧 Verificar que data-manager.js se esté cargando correctamente</li>';
+            }
+            
+            if (window.dataManager && window.dataManager.getNotas().length === 0) {
+                info += '<li class="text-warning">📊 No hay datos - usar el botón "Inicializar Datos"</li>';
+            }
+            
+            if (!window.chartManager) {
+                info += '<li class="text-danger">🔧 Verificar que chart-manager.js se esté cargando correctamente</li>';
+            }
+            
+            info += '</ul>';
+            
+            debugInfo.innerHTML = info;
+        }
+        
+        function initializeData() {
+            if (!window.dataManager) {
+                alert('❌ DataManager no está disponible');
+                return;
+            }
+            
+            // Limpiar datos existentes
+            window.dataManager.clearData();
+            
+            // Agregar datos de ejemplo
+            const ejemplos = [
+                { estudiante: 'Juan Pérez', materia: 'Matemáticas', periodo: 1, nota: 4.2, observaciones: 'Buen rendimiento' },
+                { estudiante: 'María García', materia: 'Física', periodo: 1, nota: 3.8, observaciones: '' },
+                { estudiante: 'Carlos López', materia: 'Química', periodo: 1, nota: 4.5, observaciones: 'Excelente' },
+                { estudiante: 'Ana Torres', materia: 'Matemáticas', periodo: 2, nota: 3.2, observaciones: 'Requiere refuerzo' },
+                { estudiante: 'Luis Martín', materia: 'Física', periodo: 2, nota: 4.0, observaciones: 'Buen progreso' },
+                { estudiante: 'Juan Pérez', materia: 'Física', periodo: 2, nota: 4.1, observaciones: 'Mejorando' },
+                { estudiante: 'María García', materia: 'Matemáticas', periodo: 2, nota: 4.3, observaciones: 'Excelente progreso' },
+                { estudiante: 'Carlos López', materia: 'Historia', periodo: 3, nota: 3.9, observaciones: 'Buen trabajo' },
+                { estudiante: 'Ana Torres', materia: 'Química', periodo: 3, nota: 3.7, observaciones: 'Mejorando' },
+                { estudiante: 'Luis Martín', materia: 'Historia', periodo: 3, nota: 4.2, observaciones: 'Muy bien' }
+            ];
+            
+            ejemplos.forEach(nota => {
+                window.notasAPI.create(nota);
+            });
+            
+            alert('✅ Datos inicializados correctamente');
+            runDebug();
+        }
+        
+        function clearAllData() {
+            if (confirm('¿Estás seguro de que quieres eliminar todos los datos?')) {
+                if (window.dataManager) {
+                    window.dataManager.clearData();
+                }
+                alert('🧹 Datos eliminados');
+                runDebug();
+            }
+        }
+        
+        function getUniqueStudents(notas) {
+            return [...new Set(notas.map(nota => nota.estudiante))];
+        }
+        
+        // Ejecutar debug inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(runDebug, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -459,72 +459,290 @@
     <script src="../js/adminlte.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
+    <!-- Sistema de gestión de datos -->
+    <script src="../js/data-manager.js"></script>
+    <script src="../js/chart-manager.js"></script>
+    
     <!--begin::Custom Charts-->
     <script>
-      // Gráfico de rendimiento por período
-      const ctxPeriodo = document.getElementById('rendimientoPeriodo').getContext('2d');
-      new Chart(ctxPeriodo, {
-        type: 'line',
-        data: {
-          labels: ['1° Período', '2° Período', '3° Período', '4° Período'],
-          datasets: [{
-            label: 'Promedio General',
-            data: [3.8, 4.0, 4.1, 4.2],
-            borderColor: '#0d6efd',
-            backgroundColor: 'rgba(13, 110, 253, 0.1)',
-            tension: 0.4,
-            fill: true
-          }, {
-            label: 'Meta Institucional',
-            data: [4.0, 4.0, 4.0, 4.0],
-            borderColor: '#198754',
-            borderDash: [5, 5],
-            fill: false
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            title: {
-              display: true,
-              text: 'Evolución del Rendimiento Académico'
-            }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              max: 5
-            }
+      // ==================== INICIALIZACIÓN ====================
+      
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('📊 Inicializando Dashboard de Notas...');
+        
+        // Inicializar gráficas con ChartManager
+        setTimeout(() => {
+          if (window.chartsAPI) {
+            window.chartsAPI.initDashboard();
+            console.log('✅ Gráficas de dashboard inicializadas');
           }
-        }
+        }, 500);
+        
+        // Cargar estadísticas en cards
+        updateDashboardStats();
+        
+        // Configurar actualización automática
+        setupAutoUpdate();
       });
       
-      // Gráfico de distribución de calificaciones
-      const ctxDistribucion = document.getElementById('distribucionNotas').getContext('2d');
-      new Chart(ctxDistribucion, {
-        type: 'doughnut',
-        data: {
-          labels: ['Excelente (4.5-5.0)', 'Bueno (4.0-4.4)', 'Regular (3.5-3.9)', 'Bajo (3.0-3.4)', 'Reprobado (<3.0)'],
-          datasets: [{
-            data: [25, 35, 20, 15, 5],
-            backgroundColor: [
-              '#198754',
-              '#0d6efd', 
-              '#ffc107',
-              '#fd7e14',
-              '#dc3545'
-            ]
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: {
-              position: 'bottom'
-            }
+      // ==================== ACTUALIZACIÓN DE ESTADÍSTICAS ====================
+      
+      function updateDashboardStats() {
+        if (!window.dataManager) {
+          console.warn('⚠️ DataManager no disponible');
+          return;
+        }
+        
+        const stats = window.dataManager.getEstadisticas();
+        const notas = window.dataManager.getNotas();
+        
+        // Actualizar cards principales
+        updateStatCard('totalEstudiantes', getUniqueStudents(notas).length);
+        updateStatCard('totalNotas', stats.totales.totalNotas);
+        updateStatCard('promedioGeneral', stats.totales.promedioGeneral);
+        updateStatCard('materiasActivas', stats.materias.length);
+        
+        // Actualizar estadísticas por período
+        updatePeriodStats(stats.periodos);
+        
+        // Actualizar distribución de calificaciones
+        updateDistributionStats(stats.distribucion);
+        
+        console.log('📈 Estadísticas del dashboard actualizadas');
+      }
+      
+      function updateStatCard(elementId, value) {
+        const element = document.getElementById(elementId);
+        if (element) {
+          // Animación de contador
+          animateNumber(element, parseFloat(element.textContent) || 0, value);
+        }
+      }
+      
+      function animateNumber(element, start, end) {
+        const duration = 1000;
+        const range = end - start;
+        const startTime = performance.now();
+        
+        function updateNumber(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          const current = start + (range * progress);
+          element.textContent = typeof end === 'number' && end % 1 !== 0 
+            ? current.toFixed(2) 
+            : Math.floor(current);
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateNumber);
           }
         }
-      });
+        
+        requestAnimationFrame(updateNumber);
+      }
+      
+      function getUniqueStudents(notas) {
+        return [...new Set(notas.map(nota => nota.estudiante))];
+      }
+      
+      function updatePeriodStats(periodos) {
+        periodos.forEach((periodo, index) => {
+          const card = document.querySelector(`[data-period="${periodo.periodo}"]`);
+          if (card) {
+            const promedioElement = card.querySelector('.period-average');
+            const totalElement = card.querySelector('.period-total');
+            
+            if (promedioElement) promedioElement.textContent = periodo.promedio;
+            if (totalElement) totalElement.textContent = periodo.total;
+          }
+        });
+      }
+      
+      function updateDistributionStats(distribucion) {
+        const total = Object.values(distribucion).reduce((sum, val) => sum + val, 0);
+        
+        Object.entries(distribucion).forEach(([key, value]) => {
+          const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+          const element = document.getElementById(`dist-${key}`);
+          
+          if (element) {
+            element.textContent = `${value} (${percentage}%)`;
+          }
+        });
+      }
+      
+      // ==================== CONFIGURACIÓN DE ACTUALIZACIÓN AUTOMÁTICA ====================
+      
+      function setupAutoUpdate() {
+        if (window.dataManager) {
+          window.dataManager.onDataChange(function(event) {
+            console.log('🔄 Datos cambiados, actualizando dashboard');
+            updateDashboardStats();
+            
+            // Mostrar notificación de actualización
+            showUpdateNotification();
+          });
+        }
+      }
+      
+      function showUpdateNotification() {
+        const notification = document.createElement('div');
+        notification.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        notification.innerHTML = `
+          <i class="bi bi-check-circle"></i>
+          Dashboard actualizado con nuevos datos
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Auto-remover después de 3 segundos
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.remove();
+          }
+        }, 3000);
+      }
+      
+      // ==================== FUNCIONES DE UTILIDAD ====================
+      
+      function refreshDashboard() {
+        console.log('🔄 Refrescando dashboard manualmente...');
+        updateDashboardStats();
+        
+        if (window.chartsAPI) {
+          window.chartsAPI.update();
+        }
+      }
+      
+      function exportDashboardData() {
+        if (!window.dataManager) return;
+        
+        const data = window.dataManager.exportData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dashboard_data_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        
+        URL.revokeObjectURL(url);
+      }
+      
+      // ==================== GRÁFICAS LEGACY (Respaldo) ====================
+      
+      // Función de respaldo para inicialización manual de gráficas
+      function initLegacyCharts() {
+        console.log('🔧 Inicializando gráficas en modo legacy...');
+        
+        const stats = window.dataManager ? window.dataManager.getEstadisticas() : getDefaultStats();
+        
+        // Gráfico de rendimiento por período
+        const ctxPeriodo = document.getElementById('rendimientoPeriodo');
+        if (ctxPeriodo) {
+          new Chart(ctxPeriodo.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: stats.periodos.map(p => `${p.periodo}° Período`),
+              datasets: [{
+                label: 'Promedio General',
+                data: stats.periodos.map(p => p.promedio),
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                tension: 0.4,
+                fill: true
+              }, {
+                label: 'Meta Institucional',
+                data: [4.0, 4.0, 4.0, 4.0],
+                borderColor: '#198754',
+                borderDash: [5, 5],
+                fill: false
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                title: {
+                  display: true,
+                  text: 'Evolución del Rendimiento Académico'
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 5
+                }
+              }
+            }
+          });
+        }
+        
+        // Gráfico de distribución de calificaciones
+        const ctxDistribucion = document.getElementById('distribucionNotas');
+        if (ctxDistribucion) {
+          new Chart(ctxDistribucion.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Excelente (4.5-5.0)', 'Bueno (4.0-4.4)', 'Regular (3.5-3.9)', 'Bajo (3.0-3.4)', 'Reprobado (<3.0)'],
+              datasets: [{
+                data: [
+                  stats.distribucion.excelente,
+                  stats.distribucion.bueno,
+                  stats.distribucion.regular,
+                  stats.distribucion.bajo,
+                  stats.distribucion.reprobado
+                ],
+                backgroundColor: [
+                  '#198754',
+                  '#0d6efd', 
+                  '#ffc107',
+                  '#fd7e14',
+                  '#dc3545'
+                ]
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'bottom'
+                }
+              }
+            }
+          });
+        }
+      }
+      
+      function getDefaultStats() {
+        return {
+          periodos: [
+            { periodo: 1, promedio: 3.8 },
+            { periodo: 2, promedio: 4.0 },
+            { periodo: 3, promedio: 4.1 },
+            { periodo: 4, promedio: 4.2 }
+          ],
+          distribucion: {
+            excelente: 25,
+            bueno: 35,
+            regular: 20,
+            bajo: 15,
+            reprobado: 5
+          }
+        };
+      }
+      
+      // ==================== EVENTOS GLOBALES ====================
+      
+      // Exponer funciones para uso externo
+      window.dashboardAPI = {
+        refresh: refreshDashboard,
+        export: exportDashboardData,
+        initLegacy: initLegacyCharts
+      };
+      
+      console.log('✅ Dashboard de Notas inicializado con integración completa');
     </script>
     <!--end::Custom Charts-->
   </body>
